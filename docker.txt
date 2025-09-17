@@ -1,0 +1,38 @@
+cú pháp chung của Docker: docker <command> <action-command> [option]
+
+
+ ý nghĩa:
+chọn đối tượng chính là (container)
+chọn action coment là (run)
+option là phô port, cho nó chiếm cổng 8080 (--publish 8080:80)
+
+docker container run --publish 8080:80 --detach nginx:1.20.1
+--detach: giúp bạn thoát ra ngoài, tiến trình thì vẫn được chạy và bạn vẫn thực hiện thao tác với terminal được
+
+docker container ls: xem danh sách các docker đang chạy
+docker container ls -a: hiển thị tất cả các docker đang có
+
+docker container run --publish 8081:80 --name learn_docker --detach nginx:1.20.1
+--name learn_docker: chủ động đặt tên cho docker
+
+docker container stop "id container mà bạn muốn top"
+
+--------------------------------------------------------------------------------------------
+docker container run --name mongoserver1 -d mongo
+
+
+--------------------------------------------------------------------------------------------
+image là zoom ra 1 ứng dụng, container sẽ giúp chạy ứng dụng đó
+nói dễ hiểu image là 1 ứng dụng to, container là 1 tiến trình khi ta chạy để nó được sinh ra 
+(có thể chạy nhiều container trên 1 image)
+
+docker image ls
+REPOSITORY                   TAG          IMAGE ID       CREATED         SIZE
+mongo                        latest       cf340b1e5283   8 days ago      1.22GB
+postgres                     17           29e0bb09c8e7   4 weeks ago     641MB
+
+docker container stats: xem trạng thái
+docker container inspect:xem cấu hình hiện tại của các file
+
+
+
